@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scripts & Automation Portfolio - Anime Edition</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+            animation: fadeInDown 1s ease;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(45deg, #ffd700, #ff69b4, #00bfff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+            color: #64ffda;
+        }
+        
+        .theme-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .theme-btn {
+            padding: 12px 28px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .theme-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .theme-btn.active {
+            border-color: #ffd700;
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), rgba(255, 105, 180, 0.2));
+        }
+        
+        .theme-btn.adventure-time {
+            border-color: #4fc3f7;
+        }
+        
+        .theme-btn.adventure-time.active {
+            background: linear-gradient(45deg, rgba(79, 195, 247, 0.3), rgba(129, 212, 250, 0.3));
+            box-shadow: 0 0 20px rgba(79, 195, 247, 0.5);
+        }
+        
+        .theme-btn.steven-universe {
+            border-color: #f48fb1;
+        }
+        
+        .theme-btn.steven-universe.active {
+            background: linear-gradient(45deg, rgba(244, 143, 177, 0.3), rgba(240, 98, 146, 0.3));
+            box-shadow: 0 0 20px rgba(244, 143, 177, 0.5);
+        }
+        
+        .theme-btn.anime {
+            border-color: #ffd54f;
+        }
+        
+        .theme-btn.anime.active {
+            background: linear-gradient(45deg, rgba(255, 213, 79, 0.3), rgba(255, 179, 0, 0.3));
+            box-shadow: 0 0 20px rgba(255, 213, 79, 0.5);
+        }
+        
+        .scripts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .script-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: all 0.4s;
+            animation: fadeInUp 0.6s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .script-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.2);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+        
+        .script-card.hidden {
+            display: none;
+        }
+        
+        .script-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .character-icon {
+            font-size: 3em;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .script-title {
+            font-size: 1.5em;
+            color: #ffd700;
+            margin-bottom: 8px;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+        
+        .script-subtitle {
+            font-size: 0.9em;
+            color: #64ffda;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+        
+        .badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .badge.powershell {
+            background: linear-gradient(45deg, #012456, #1e3a8a);
+            color: white;
+            box-shadow: 0 0 10px rgba(30, 58, 138, 0.5);
+        }
+        
+        .badge.bash {
+            background: linear-gradient(45deg, #4EAA25, #16a34a);
+            color: white;
+            box-shadow: 0 0 10px rgba(78, 170, 37, 0.5);
+        }
+        
+        .badge.python {
+            background: linear-gradient(45deg, #3776AB, #1e40af);
+            color: white;
+            box-shadow: 0 0 10px rgba(55, 118, 171, 0.5);
+        }
+        
+        .script-description {
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .impact {
+            background: rgba(100, 255, 218, 0.1);
+            border-left: 4px solid #64ffda;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .impact strong {
+            color: #64ffda;
+        }
+        
+        .impact-text {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .code-preview {
+            background: rgba(0, 0, 0, 0.4);
+            color: #d4d4d4;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            overflow-x: auto;
+            margin: 15px 0;
+            line-height: 1.6;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+        
+        .code-preview .comment {
+            color: #6A9955;
+        }
+        
+        .code-preview .keyword {
+            color: #569CD6;
+        }
+        
+        .code-preview .string {
+            color: #CE9178;
+        }
+        
+        .code-preview .variable {
+            color: #9CDCFE;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tag {
+            background: rgba(255, 215, 0, 0.15);
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            color: #ffd700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .github-link {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .github-link a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.3em;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 35px;
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), rgba(255, 105, 180, 0.2));
+            border-radius: 12px;
+            transition: all 0.3s;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .github-link a:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 25px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-title {
+            font-size: 1.8em;
+            color: #ffd700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+        }
+
+        .modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.5em;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 0, 0, 0.5);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .tab-btn {
+            padding: 12px 25px;
+            background: transparent;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .tab-btn.active {
+            color: #ffd700;
+            border-bottom-color: #ffd700;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .full-code {
+            background: rgba(0, 0, 0, 0.5);
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            overflow-x: auto;
+            line-height: 1.6;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+            white-space: pre-wrap;
+        }
+
+        .documentation {
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        .documentation h3 {
+            color: #ffd700;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .documentation ul {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        .documentation li {
+            margin-bottom: 8px;
+        }
+
+        .documentation code {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: #64ffda;
+        }
+
+        .copy-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+
+        .copy-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .scripts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .modal-tabs {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚡ Epic Scripts Quest ⚡</h1>
+            <p>PowerShell & Bash Adventures in IT Support</p>
+        </header>
+        
+        <div class="theme-selector">
+            <button class="theme-btn adventure-time active" data-theme="adventure-time">🗡️ Adventure Time</button>
+            <button class="theme-btn steven-universe" data-theme="steven-universe">💎 Steven Universe</button>
+            <button class="theme-btn anime" data-theme="anime">🌸 Anime Classics</button>
+        </div>
+        
+        <div class="scripts-grid">
+            <!-- Adventure Time Theme -->
+            <div class="script-card" data-theme="adventure-time" data-category="powershell">
+                <div class="character-icon">🗡️</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Finn's User Quest</h3>
+                        <p class="script-subtitle">"Mathematical! Creating heroes in the Land of AD"</p>
+                    </div>
+                    <span class="badge powershell">PowerShell</span>
+                </div>
+                <p class="script-description">
+                    Just like Finn embarks on quests to help the citizens of Ooo, this script ventures through Active Directory to create new user accounts! It reads a scroll (CSV file) of new heroes joining the kingdom and provisions them with the right gear (security groups) and access to the castle (network resources).
+                </p>
+                <div class="impact">
+                    <strong>Adventure Result:</strong> <span class="impact-text">Reduced hero registration time from 20 minutes to 2 minutes. BMO would be proud! 🎮</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Finn's quest to create new heroes!</span>
+<span class="keyword">Import-Module</span> ActiveDirectory
+<span class="variable">$newHeroes</span> = <span class="keyword">Import-Csv</span> <span class="string">"NewOooResidents.csv"</span>
+
+<span class="keyword">foreach</span> (<span class="variable">$hero</span> <span class="keyword">in</span> <span class="variable">$newHeroes</span>) {
+    <span class="keyword">New-ADUser</span> -Name <span class="variable">$hero</span>.FullName `
+        -Title <span class="string">"Hero of Ooo"</span> `
+        -Department <span class="variable">$hero</span>.Kingdom
+}</div>
+                <div class="tags">
+                    <span class="tag">Active Directory</span>
+                    <span class="tag">User Provisioning</span>
+                    <span class="tag">Automation Magic</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="openModal('finns-quest')">View Quest Log</button>
+                    <button class="btn btn-secondary" onclick="openModal('finns-quest')">Hero Manual</button>
+                </div>
+            </div>
+
+            <div class="script-card" data-theme="adventure-time" data-category="bash">
+                <div class="character-icon">🐶</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Jake's Stretchy Server Monitor</h3>
+                        <p class="script-subtitle">"Dude, I can stretch to check ALL the servers!"</p>
+                    </div>
+                    <span class="badge bash">Bash</span>
+                </div>
+                <p class="script-description">
+                    Jake can stretch to incredible lengths, and so can this monitoring script! It extends across your entire Linux infrastructure to check CPU, memory, and disk usage. When something's wrong, Jake barks (sends alerts) to let you know before the Ice King crashes the party.
+                </p>
+                <div class="impact">
+                    <strong>Adventure Result:</strong> <span class="impact-text">Prevented 3 server meltdowns! Jake caught the problems before they became Lich-level disasters. 💀</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Jake stretches to check disk space</span>
+<span class="variable">THRESHOLD</span>=85
+<span class="variable">DISK_USAGE</span>=$(df -h / | awk 'NR==2 {print $5}' | sed 's/%//')
+
+<span class="keyword">if</span> [ <span class="variable">$DISK_USAGE</span> -gt <span class="variable">$THRESHOLD</span> ]; <span class="keyword">then</span>
+    echo <span class="string">"DUDE! Disk is at ${DISK_USAGE}%!"</span> | \
+    mail -s <span class="string">"Jake Alert!"</span> finn@ooo.land
+<span class="keyword">fi</span></div>
+                <div class="tags">
+                    <span class="tag">Server Monitoring</span>
+                    <span class="tag">Alerting</span>
+                    <span class="tag">System Health</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Quest Log</button>
+                    <button class="btn btn-secondary">Jake's Tips</button>
+                </div>
+            </div>
+
+            <div class="script-card" data-theme="adventure-time" data-category="powershell">
+                <div class="character-icon">👑</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Princess Bubblegum's Password Lab</h3>
+                        <p class="script-subtitle">"Science-based password security for the Candy Kingdom!"</p>
+                    </div>
+                    <span class="badge powershell">PowerShell</span>
+                </div>
+                <p class="script-description">
+                    Princess Bubblegum runs her kingdom with scientific precision! This script monitors password expiration dates and sends royal notifications to citizens before their castle access expires. No more getting locked out like when Lemongrab takes over!
+                </p>
+                <div class="impact">
+                    <strong>Adventure Result:</strong> <span class="impact-text">Reduced lockout incidents by 65%. The kingdom is safer than PB's secret surveillance room! 📊</span>
+                </div>
+                <div class="code-preview"><span class="comment"># PB's scientific password tracking</span>
+<span class="variable">$expiringSoon</span> = <span class="keyword">Search-ADAccount</span> -PasswordExpiring `
+    -TimeSpan <span class="string">"14.00:00:00"</span>
+
+<span class="keyword">foreach</span> (<span class="variable">$citizen</span> <span class="keyword">in</span> <span class="variable">$expiringSoon</span>) {
+    <span class="variable">$daysLeft</span> = (<span class="variable">$citizen</span>.PasswordExpires - (Get-Date)).Days
+    <span class="keyword">Send-MailMessage</span> -To <span class="variable">$citizen</span>.Email `
+        -Subject <span class="string">"Royal Notice: Password expires in $daysLeft days"</span>
+}</div>
+                <div class="tags">
+                    <span class="tag">Security</span>
+                    <span class="tag">Password Management</span>
+                    <span class="tag">Proactive Alerts</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Quest Log</button>
+                    <button class="btn btn-secondary">Science Notes</button>
+                </div>
+            </div>
+
+            <!-- Steven Universe Theme -->
+            <div class="script-card hidden" data-theme="steven-universe" data-category="bash">
+                <div class="character-icon">💎</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Garnet's Future Vision Backup</h3>
+                        <p class="script-subtitle">"I can see the future where your data is safe"</p>
+                    </div>
+                    <span class="badge bash">Bash</span>
+                </div>
+                <p class="script-description">
+                    Garnet's future vision helps her see all possibilities. This backup script sees into the future by protecting your data today! It creates timestamped archives, maintains retention policies, and ensures you can restore from any point in your timeline - just like how Garnet sees multiple outcomes.
+                </p>
+                <div class="impact">
+                    <strong>Gem Mission Result:</strong> <span class="impact-text">Successfully restored 5 critical files! Zero data corruption - stronger than Garnet's gauntlets! 👊💎</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Garnet protects the timeline of data</span>
+<span class="variable">BACKUP_DIR</span>=<span class="string">"/crystal-temple/backups"</span>
+<span class="variable">DATE</span>=$(date +%Y%m%d_%H%M%S)
+<span class="variable">BACKUP_FILE</span>=<span class="string">"backup_${DATE}.tar.gz"</span>
+
+tar -czf <span class="variable">${BACKUP_DIR}/${BACKUP_FILE}</span> /home /etc
+
+<span class="comment"># Keep only the most stable timelines (30 days)</span>
+find <span class="variable">$BACKUP_DIR</span> -name <span class="string">"backup_*.tar.gz"</span> \
+    -mtime +30 -delete</div>
+                <div class="tags">
+                    <span class="tag">Data Protection</span>
+                    <span class="tag">Backup Strategy</span>
+                    <span class="tag">Disaster Recovery</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Mission Log</button>
+                    <button class="btn btn-secondary">Fusion Notes</button>
+                </div>
+            </div>
+
+            <div class="script-card hidden" data-theme="steven-universe" data-category="powershell">
+                <div class="character-icon">⭐</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Steven's Healing Computer Inventory</h3>
+                        <p class="script-subtitle">"We're all in this together! Let's help every computer!"</p>
+                    </div>
+                    <span class="badge powershell">PowerShell</span>
+                </div>
+                <p class="script-description">
+                    Steven brings out the best in everyone, including computers! This compassionate script inventories all domain computers, identifies those that need help (outdated OS, low disk space), and generates a healing report. Just like Steven's healing powers, we can fix what's broken!
+                </p>
+                <div class="impact">
+                    <strong>Gem Mission Result:</strong> <span class="impact-text">Discovered 45 computers needing healing (OS upgrades). Steven would be so proud! 🌟</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Steven checks on all his computer friends</span>
+<span class="variable">$computers</span> = <span class="keyword">Get-ADComputer</span> -Filter * -Properties *
+
+<span class="variable">$inventory</span> = <span class="keyword">foreach</span> (<span class="variable">$comp</span> <span class="keyword">in</span> <span class="variable">$computers</span>) {
+    [PSCustomObject]@{
+        ComputerFriend = <span class="variable">$comp</span>.Name
+        Health = <span class="variable">$comp</span>.OperatingSystem
+        LastCheckIn = <span class="variable">$comp</span>.LastLogonDate
+    }
+}
+
+<span class="variable">$inventory</span> | <span class="keyword">Export-Excel</span> <span class="string">"BeachCity_Inventory.xlsx"</span></div>
+                <div class="tags">
+                    <span class="tag">Asset Management</span>
+                    <span class="tag">Reporting</span>
+                    <span class="tag">Health Monitoring</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Mission Log</button>
+                    <button class="btn btn-secondary">Crystal Gem Guide</button>
+                </div>
+            </div>
+
+            <div class="script-card hidden" data-theme="steven-universe" data-category="bash">
+                <div class="character-icon">🔱</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Pearl's Precise Log Analysis</h3>
+                        <p class="script-subtitle">"Order! Precision! Every log entry matters!"</p>
+                    </div>
+                    <span class="badge bash">Bash</span>
+                </div>
+                <p class="script-description">
+                    Pearl keeps everything organized and notices even the smallest details. This meticulous script analyzes system logs for security threats, failed logins, and anomalies. With Pearl's precision, no suspicious activity goes unnoticed - it's like having a Crystal Gem guarding your servers!
+                </p>
+                <div class="impact">
+                    <strong>Gem Mission Result:</strong> <span class="impact-text">Detected a homeworld-level brute force attack! Pearl's precision saved the day. 🗡️</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Pearl's organized log inspection</span>
+<span class="variable">LOGFILE</span>=<span class="string">"/var/log/auth.log"</span>
+<span class="variable">THREATS</span>=$(grep <span class="string">"Failed password"</span> <span class="variable">$LOGFILE</span> | wc -l)
+
+<span class="keyword">if</span> [ <span class="variable">$THREATS</span> -gt 10 ]; <span class="keyword">then</span>
+    echo <span class="string">"WARNING: Homeworld attack detected!"</span>
+    grep <span class="string">"Failed password"</span> <span class="variable">$LOGFILE</span> | \
+        awk '{print $11}' > /tmp/threat_report.txt
+<span class="keyword">fi</span></div>
+                <div class="tags">
+                    <span class="tag">Security Analysis</span>
+                    <span class="tag">Log Management</span>
+                    <span class="tag">Threat Detection</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Mission Log</button>
+                    <button class="btn btn-secondary">Pearl's Manual</button>
+                </div>
+            </div>
+
+            <!-- Anime Theme -->
+            <div class="script-card hidden" data-theme="anime" data-category="python">
+                <div class="character-icon">🍜</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Naruto's Shadow Clone Network Scanner</h3>
+                        <p class="script-subtitle">"Kage Bunshin no Jutsu! Scan all the networks!"</p>
+                    </div>
+                    <span class="badge python">Python</span>
+                </div>
+                <p class="script-description">
+                    Just like Naruto creates shadow clones to handle multiple tasks, this script scans your entire network simultaneously! It discovers active devices, identifies rogue access points, and maps your network topology faster than the Fourth Hokage's Flying Thunder God technique.
+                </p>
+                <div class="impact">
+                    <strong>Mission Complete:</strong> <span class="impact-text">Migrated 200+ users with zero data loss. A successful transmutation! 🔬⚡</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Alchemy Circle: User Transmutation</span>
+<span class="keyword">Get-ADUser</span> -Filter * -SearchBase <span class="string">"OU=OldUnit"</span> | 
+<span class="keyword">ForEach-Object</span> {
+    <span class="variable">$userProps</span> = @{
+        Name = <span class="variable">$_</span>.Name
+        Groups = (Get-ADUser <span class="variable">$_</span> -Properties MemberOf).MemberOf
+    }
+    
+    <span class="comment"># Equivalent Exchange - preserve everything</span>
+    <span class="keyword">Move-ADObject</span> -Identity <span class="variable">$_</span>.DistinguishedName `
+        -TargetPath <span class="string">"OU=NewUnit,DC=domain,DC=com"</span>
+}</div>
+                <div class="tags">
+                    <span class="tag">User Migration</span>
+                    <span class="tag">Data Integrity</span>
+                    <span class="tag">Alchemy</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Alchemy Notes</button>
+                    <button class="btn btn-secondary">Transmutation Circle</button>
+                </div>
+            </div>
+
+            <div class="script-card hidden" data-theme="anime" data-category="bash">
+                <div class="character-icon">👊</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">One Punch Server Cleanup</h3>
+                        <p class="script-subtitle">"ONE PUUUUNCH! All problems solved in one script!"</p>
+                    </div>
+                    <span class="badge bash">Bash</span>
+                </div>
+                <p class="script-description">
+                    Like Saitama defeating any enemy with one punch, this script solves server problems in one execution! It clears temp files, removes old logs, updates packages, and optimizes performance. All your server maintenance problems? ONE SCRIPT!
+                </p>
+                <div class="impact">
+                    <strong>Mission Complete:</strong> <span class="impact-text">Freed 50GB of space, updated 200+ packages. Saitama-level efficiency! 💪</span>
+                </div>
+                <div class="code-preview"><span class="comment"># ONE PUNCH maintenance!</span>
+echo <span class="string">"Starting ONE PUNCH cleanup..."</span>
+
+<span class="comment"># Clear temporary files</span>
+rm -rf /tmp/*
+apt-get autoremove -y
+apt-get autoclean -y
+
+<span class="comment"># Update all packages</span>
+apt-get update && apt-get upgrade -y
+
+echo <span class="string">"OK. *walks away*"</span></div>
+                <div class="tags">
+                    <span class="tag">System Maintenance</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Hero Power</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Hero Log</button>
+                    <button class="btn btn-secondary">Training Manual</button>
+                </div>
+            </div>
+
+            <div class="script-card hidden" data-theme="anime" data-category="powershell">
+                <div class="character-icon">📓</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">L's Detective Security Audit</h3>
+                        <p class="script-subtitle">"I will find every security vulnerability... while eating cake"</p>
+                    </div>
+                    <span class="badge powershell">PowerShell</span>
+                </div>
+                <p class="script-description">
+                    With L's detective genius, this script performs comprehensive security audits across your AD environment. It identifies weak passwords, unused accounts, suspicious login patterns, and permission anomalies. The script thinks seven steps ahead like L himself!
+                </p>
+                <div class="impact">
+                    <strong>Mission Complete:</strong> <span class="impact-text">Identified 30 security risks before they became critical. L's deduction rate: 100%! 🍰</span>
+                </div>
+                <div class="code-preview"><span class="comment"># L's meticulous investigation</span>
+<span class="variable">$suspiciousAccounts</span> = <span class="keyword">Search-ADAccount</span> -AccountInactive `
+    -TimeSpan <span class="string">"90.00:00:00"</span>
+
+<span class="variable">$weakPasswords</span> = <span class="keyword">Get-ADUser</span> -Filter * -Properties * | 
+    <span class="keyword">Where-Object</span> { <span class="variable">$_</span>.PasswordNeverExpires -eq <span class="variable">$true</span> }
+
+<span class="comment"># Generate Kira-catching report</span>
+<span class="variable">$auditReport</span> = @{
+    InactiveAccounts = <span class="variable">$suspiciousAccounts</span>.Count
+    WeakPasswords = <span class="variable">$weakPasswords</span>.Count
+}</div>
+                <div class="tags">
+                    <span class="tag">Security Audit</span>
+                    <span class="tag">Threat Detection</span>
+                    <span class="tag">Investigation</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Case File</button>
+                    <button class="btn btn-secondary">Detective Notes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal for Full Code and Documentation -->
+        <div id="scriptModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modalTitle">Script Details</h2>
+                    <button class="modal-close" onclick="closeModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-tabs">
+                        <button class="tab-btn active" onclick="switchTab('code')">📝 Full Code</button>
+                        <button class="tab-btn" onclick="switchTab('docs')">📚 Documentation</button>
+                        <button class="tab-btn" onclick="switchTab('setup')">⚙️ Setup Guide</button>
+                    </div>
+                    <div id="codeTab" class="tab-content active">
+                        <pre class="full-code" id="fullCode"></pre>
+                        <button class="copy-btn" onclick="copyCode()">📋 Copy Code</button>
+                    </div>
+                    <div id="docsTab" class="tab-content">
+                        <div class="documentation" id="documentation"></div>
+                    </div>
+                    <div id="setupTab" class="tab-content">
+                        <div class="documentation" id="setupGuide"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="github-link">
+            <a href="https://github.com/vsliman" target="_blank">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                🎮 Level Up With All My Scripts on GitHub
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Script data repository
+        const scriptData = {
+            'finns-quest': {
+                title: "Finn's User Quest - AD User Provisioning",
+                code: `<span class="comment"># ============================================
+# Finn's User Quest - AD User Provisioning
+# Mathematical user creation for the Land of Ooo!
+# ============================================</span>
+
+<span class="keyword">Import-Module</span> ActiveDirectory
+
+<span class="comment"># Configuration</span>
+<span class="variable">$csvPath</span> = <span class="string">"C:\\Scripts\\NewOooResidents.csv"</span>
+<span class="variable">$defaultPassword</span> = <span class="keyword">ConvertTo-SecureString</span> <span class="string">"Welcome2Ooo!"</span> -AsPlainText -Force
+<span class="variable">$ouPath</span> = <span class="string">"OU=Heroes,DC=ooo,DC=land"</span>
+<span class="variable">$logFile</span> = <span class="string">"C:\\Logs\\UserCreation_$(Get-Date -Format 'yyyyMMdd').log"</span>
+
+<span class="comment"># Function to log actions</span>
+<span class="keyword">function</span> Write-QuestLog {
+    <span class="keyword">param</span>([<span class="keyword">string</span>]<span class="variable">$Message</span>)
+    <span class="variable">$timestamp</span> = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+    <span class="variable">$logEntry</span> = <span class="string">"[<span class="variable">$timestamp</span>] <span class="variable">$Message</span>"</span>
+    Add-Content -Path <span class="variable">$logFile</span> -Value <span class="variable">$logEntry</span>
+    <span class="keyword">Write-Host</span> <span class="variable">$logEntry</span> -ForegroundColor Cyan
+}
+
+<span class="keyword">try</span> {
+    Write-QuestLog <span class="string">"=== Finn's Quest Begins! ==="</span>
+    
+    <span class="comment"># Import the scroll of new heroes</span>
+    <span class="variable">$newHeroes</span> = <span class="keyword">Import-Csv</span> <span class="variable">$csvPath</span>
+    Write-QuestLog <span class="string">"Found <span class="variable">$($newHeroes.Count)</span> heroes to create!"</span>
+    
+    <span class="keyword">foreach</span> (<span class="variable">$hero</span> <span class="keyword">in</span> <span class="variable">$newHeroes</span>) {
+        <span class="keyword">try</span> {
+            <span class="comment"># Create the hero's account</span>
+            <span class="variable">$userParams</span> = @{
+                Name = <span class="variable">$hero</span>.FullName
+                GivenName = <span class="variable">$hero</span>.FirstName
+                Surname = <span class="variable">$hero</span>.LastName
+                SamAccountName = <span class="variable">$hero</span>.Username
+                UserPrincipalName = <span class="string">"<span class="variable">$($hero.Username)</span>@ooo.land"</span>
+                EmailAddress = <span class="variable">$hero</span>.Email
+                Title = <span class="variable">$hero</span>.JobTitle
+                Department = <span class="variable">$hero</span>.Department
+                Path = <span class="variable">$ouPath</span>
+                AccountPassword = <span class="variable">$defaultPassword</span>
+                Enabled = <span class="variable">$true</span>
+                ChangePasswordAtLogon = <span class="variable">$true</span>
+            }
+            
+            <span class="keyword">New-ADUser</span> @userParams
+            Write-QuestLog <span class="string">"✓ Created hero: <span class="variable">$($hero.FullName)</span>"</span>
+            
+            <span class="comment"># Add to security groups</span>
+            <span class="keyword">if</span> (<span class="variable">$hero</span>.Groups) {
+                <span class="variable">$groups</span> = <span class="variable">$hero</span>.Groups -split <span class="string">";"</span>
+                <span class="keyword">foreach</span> (<span class="variable">$group</span> <span class="keyword">in</span> <span class="variable">$groups</span>) {
+                    <span class="keyword">Add-ADGroupMember</span> -Identity <span class="variable">$group</span> -Members <span class="variable">$hero</span>.Username
+                    Write-QuestLog <span class="string">"  ↳ Added to group: <span class="variable">$group</span>"</span>
+                }
+            }
+            
+        } <span class="keyword">catch</span> {
+            Write-QuestLog <span class="string">"✗ Failed to create <span class="variable">$($hero.FullName)</span>: <span class="variable">$($_.Exception.Message)</span>"</span>
+        }
+    }
+    
+    Write-QuestLog <span class="string">"=== Quest Complete! Mathematical! ==="</span>
+    
+} <span class="keyword">catch</span> {
+    Write-QuestLog <span class="string">"✗ Quest failed: <span class="variable">$($_.Exception.Message)</span>"</span>
+}`,
+                docs: `<h3>📖 Overview</h3>
+<p>This PowerShell script automates the creation of Active Directory user accounts by reading from a CSV file. It's perfect for bulk user provisioning during onboarding seasons!</p>
+
+<h3>✨ Features</h3>
+<ul>
+    <li>Bulk user creation from CSV file</li>
+    <li>Automatic security group assignment</li>
+    <li>Detailed logging of all operations</li>
+    <li>Error handling for failed creations</li>
+    <li>Forces password change on first login</li>
+</ul>
+
+<h3>📋 CSV Format Required</h3>
+<p>Your CSV file should have these columns:</p>
+<code>FirstName, LastName, FullName, Username, Email, JobTitle, Department, Groups</code>
+
+<h3>🎯 Business Impact</h3>
+<ul>
+    <li><strong>Time Saved:</strong> Reduced from 20 minutes to 2 minutes per user</li>
+    <li><strong>Error Reduction:</strong> Eliminated manual group assignment errors</li>
+    <li><strong>Scalability:</strong> Can process hundreds of users in minutes</li>
+</ul>
+
+<h3>⚠️ Prerequisites</h3>
+<ul>
+    <li>Active Directory PowerShell module</li>
+    <li>Domain Admin or delegated permissions</li>
+    <li>Access to domain controller</li>
+</ul>`,
+                setup: `<h3>⚙️ Installation Steps</h3>
+
+<h3>1. Install Required Module</h3>
+<code>Install-WindowsFeature -Name "RSAT-AD-PowerShell"</code>
+
+<h3>2. Configure Script Variables</h3>
+<p>Edit these variables in the script:</p>
+<ul>
+    <li><code>$csvPath</code> - Path to your CSV file</li>
+    <li><code>$defaultPassword</code> - Default password for new users</li>
+    <li><code>$ouPath</code> - Target Organizational Unit</li>
+    <li><code>$logFile</code> - Log file location</li>
+</ul>
+
+<h3>3. Prepare CSV File</h3>
+<p>Create a CSV with this format:</p>
+<pre>FirstName,LastName,FullName,Username,Email,JobTitle,Department,Groups
+Finn,Mertens,Finn Mertens,finn.mertens,finn@ooo.land,Hero,Adventure,Heroes;AllUsers</pre>
+
+<h3>4. Run the Script</h3>
+<code>.\FinnUserQuest.ps1</code>
+
+<h3>5. Schedule for Automation (Optional)</h3>
+<p>Create a scheduled task to run weekly:</p>
+<code>Register-ScheduledTask -TaskName "Finn's Weekly Quest" -Trigger (New-ScheduledTaskTrigger -Weekly -At 9am) -Action (New-ScheduledTaskAction -Execute "PowerShell.exe" -Argument "-File C:\\Scripts\\FinnUserQuest.ps1")</code>
+
+<h3>🔍 Troubleshooting</h3>
+<ul>
+    <li><strong>Module not found:</strong> Install RSAT tools</li>
+    <li><strong>Permission denied:</strong> Run as admin or check AD permissions</li>
+    <li><strong>CSV errors:</strong> Verify file encoding is UTF-8</li>
+</ul>`
+            },
+            // Add more scripts here...
+        };
+
+        // Modal functions
+        function openModal(scriptId) {
+            const modal = document.getElementById('scriptModal');
+            const data = scriptData[scriptId];
+            
+            if (!data) {
+                alert('📝 Script details coming soon! Check back later or visit GitHub.');
+                return;
+            }
+            
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('fullCode').innerHTML = data.code;
+            document.getElementById('documentation').innerHTML = data.docs;
+            document.getElementById('setupGuide').innerHTML = data.setup;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('scriptModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(tabName + 'Tab').classList.add('active');
+        }
+
+        function copyCode() {
+            const codeElement = document.getElementById('fullCode');
+            const text = codeElement.innerText;
+            
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✅ Copied!';
+                setTimeout(() => btn.textContent = originalText, 2000);
+            });
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('scriptModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Theme switching functionality
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const scriptCards = document.querySelectorAll('.script-card');
+
+        themeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Update active button
+                themeButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const theme = button.dataset.theme;
+
+                // Filter cards by theme
+                scriptCards.forEach(card => {
+                    if (card.dataset.theme === theme) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Button click handlers
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            // Only attach to buttons without onclick
+            if (!btn.hasAttribute('onclick')) {
+                btn.addEventListener('click', (e) => {
+                    const card = e.target.closest('.script-card');
+                    const title = card.querySelector('.script-title').textContent;
+                    alert(`🎯 Full code and documentation for "${title}" coming soon!\n\nFor now, check out Finn's User Quest to see the complete example!`);
+                });
+            }
+        });
+    </script>
+</body>
+</html>Discovered 12 unauthorized devices - like finding hidden enemies in the village! Believe it! 🍥</span>
+                </div>
+                <div class="code-preview"><span class="comment"># Shadow Clone Scanning Jutsu!</span>
+<span class="keyword">import</span> nmap
+
+<span class="variable">scanner</span> = nmap.PortScanner()
+<span class="variable">scanner</span>.scan(<span class="string">'192.168.1.0/24'</span>, arguments=<span class="string">'-sn'</span>)
+
+<span class="keyword">for</span> host <span class="keyword">in</span> <span class="variable">scanner</span>.all_hosts():
+    <span class="keyword">if</span> <span class="variable">scanner</span>[host].state() == <span class="string">'up'</span>:
+        <span class="keyword">print</span>(<span class="string">f"Shinobi found at: {host}"</span>)</div>
+                <div class="tags">
+                    <span class="tag">Network Discovery</span>
+                    <span class="tag">Security Scanning</span>
+                    <span class="tag">Ninja Techniques</span>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn btn-primary">View Ninja Scroll</button>
+                    <button class="btn btn-secondary">Jutsu Guide</button>
+                </div>
+            </div>
+
+            <div class="script-card hidden" data-theme="anime" data-category="powershell">
+                <div class="character-icon">⚔️</div>
+                <div class="script-header">
+                    <div>
+                        <h3 class="script-title">Edward Elric's Equivalent Exchange</h3>
+                        <p class="script-subtitle">"Transmute user data with the law of equivalent exchange!"</p>
+                    </div>
+                    <span class="badge powershell">PowerShell</span>
+                </div>
+                <p class="script-description">
+                    Following the law of equivalent exchange, this script performs user account migrations with perfect balance! It transfers users between domains/OUs while preserving all attributes, group memberships, and permissions. No data is lost - perfect alchemy!
+                </p>
+                <div class="impact">
+                    <strong>Mission Complete:</strong> <span class="impact-text">
